@@ -1,0 +1,7 @@
+{
+  "name": "panel-produktow", "version": "0.1.0", "private": true,
+  "description": "Panel produktów i kart charakterystyki", "type": "commonjs",
+  "engines": {"node": ">=20"},
+  "scripts": {"start": "node server.js", "db:setup": "node scripts/setup-db.js", "user:create": "node scripts/create-user.js", "check": "node --check server.js && node --check public/app.js && node --check scripts/setup-db.js && node --check scripts/create-user.js"},
+  "dependencies": {"dotenv": "16.6.1", "express": "4.22.2", "helmet": "8.1.0", "multer": "2.3.0", "mysql2": "3.14.2"}
+}
