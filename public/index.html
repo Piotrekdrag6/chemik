@@ -1,9 +1,144 @@
-<!doctype html><html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Panel produktów</title><link rel="stylesheet" href="/style.css"><script src="/app.js" defer></script></head><body>
-<div id="loading" class="loading">Ładowanie aplikacji…</div>
-<main id="loginView" class="login" hidden><section class="login-card"><div class="brand">Panel<span> produktów</span></div><h1>Logowanie</h1><p>Zaloguj się, aby przejść do bazy produktów i kart charakterystyki.</p><form id="loginForm"><label>E-mail<input id="email" type="email" autocomplete="username" required maxlength="254"></label><label>Hasło<input id="password" type="password" autocomplete="current-password" required maxlength="256"></label><p id="loginError" class="error" role="alert"></p><button class="primary" type="submit">Zaloguj się</button></form></section></main>
-<div id="appView" hidden><header><div class="top"><div class="brand">Panel<span> produktów</span></div><div class="user"><span id="userName"></span><button id="logout" class="plain">Wyloguj</button></div></div><nav class="nav" aria-label="Nawigacja"><button data-page="home" class="active">Panel zarządzania</button><button data-page="products">Dodaj mieszaninę</button><button data-page="pending">Materiały oczekujące</button><button data-page="reports">Zestawienia</button><button data-page="documents">Dokumenty</button><button data-page="hazards">Zagrożenia/SEVESO</button><button data-page="charts">Wykresy</button></nav></header>
-<main><div class="heading"><h1 id="pageTitle">Panel zarządzania</h1></div><div id="globalError" class="error global-error" role="alert" hidden></div><section id="homeView" class="layout"><aside class="box"><h2>Powiadomienia</h2><p>Status firmy</p><div class="stat"><span>Liczba mieszanin w bazie</span><strong id="homeProducts">—</strong></div><div class="stat"><span>Użytkownicy w firmie</span><strong id="homeUsers">—</strong></div></aside><section class="box"><h2>Panel zarządzania</h2><div class="tiles"><button data-page="products" class="tile green"><span>＋</span>Dodaj mieszaninę</button><button data-page="pending" class="tile orange"><span>◷</span>Materiały oczekujące</button><button data-page="reports" class="tile blue"><span>☰</span>Zestawienia podstawowe</button><button data-page="documents" class="tile green"><span>▱</span>Dokumenty</button><button data-page="charts" class="tile blue"><span>▥</span>Wykresy</button><button data-page="hazards" class="tile orange"><span>⚠</span>Zagrożenia/SEVESO</button></div></section></section>
-<section id="productsView" class="workarea" hidden><div class="tabs"><button id="searchTab" class="selected" aria-pressed="true">Dodaj mieszaninę</button><button id="historyTab" aria-pressed="false">Przesłane karty charakterystyki</button></div><div id="searchView"><p>Liczba mieszanin w bazie: <strong id="productCount" class="pill">—</strong></p><div class="tablewrap"><table><thead><tr><th>Nazwa produktu</th><th>Nazwa dostawcy</th><th>Miejsca użycia</th></tr><tr><th><input id="filterName" type="search" aria-label="Filtruj według nazwy produktu"></th><th><input id="filterSupplier" type="search" aria-label="Filtruj według dostawcy"></th><th></th></tr></thead><tbody id="productRows"></tbody></table></div><div class="empty" id="productEmpty" role="status">Aby zobaczyć wyniki, wpisz nazwę produktu lub dostawcy w filtrze kolumny.</div><p id="searchStatus" aria-live="polite" class="hint"></p><button id="addButton" class="primary">Nie znalazłeś mieszaniny? Załaduj kartę charakterystyki.</button><p id="permissionNotice" class="hint" hidden>Twoja rola pozwala na przeglądanie, ale nie na dodawanie produktów.</p></div><div id="historyView" hidden><div class="tablewrap"><table><thead><tr><th>Opis / produkt</th><th>Utworzył</th><th>Data utworzenia</th><th>Plik SDS</th></tr></thead><tbody id="historyRows"></tbody></table></div><div class="empty" id="historyEmpty">Nie dodano jeszcze żadnych kart charakterystyki.</div><p class="hint">Widocznych jest maksymalnie 200 ostatnich plików.</p></div></section>
-<section id="futureView" class="workarea" hidden><p>Ten moduł nie jest jeszcze dostępny. Możemy rozbudować go w kolejnym etapie.</p></section></main></div>
-<dialog id="dialog" aria-labelledby="dialogTitle"><div class="modal-head"><h2 id="dialogTitle">Nie znalazłeś mieszaniny? Załaduj kartę charakterystyki.</h2><button id="closeDialog" class="close" type="button" aria-label="Zamknij">×</button></div><div class="modal-body"><div class="modal-tab">Krok 1: Karta charakterystyki</div><form id="productForm"><label>Nazwa produktu <span class="required">*</span><input id="name" required maxlength="200"></label><label>Nazwa dostawcy <span class="required">*</span><input id="supplier" required maxlength="200"></label><label>Opis<input id="description" maxlength="1000"></label><label class="file-label">Wybierz pliki <span class="required">*</span><input id="files" type="file" accept=".pdf,application/pdf" multiple required></label><p class="hint">Tylko PDF. Maksymalnie 5 plików, każdy do 10 MB.</p><fieldset><legend>Zaznacz miejsca użycia</legend><div id="places">Ładowanie…</div></fieldset><p id="formError" class="error" role="alert"></p><div class="form-actions"><button type="button" id="cancelDialog" class="secondary">Anuluj</button><button id="saveProduct" class="primary" type="submit">Dodaj kartę charakterystyki</button></div></form></div></dialog>
-</body></html>
+<!doctype html>
+<html lang="pl">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Panel produktów</title>
+    <link rel="stylesheet" href="/style.css">
+    <script src="/app.js" defer></script>
+</head>
+
+<body>
+    <div id="loading" class="loading">Ładowanie aplikacji…</div>
+    <main id="loginView" class="login" hidden>
+        <section class="login-card">
+            <div class="brand">CHEMIK</div>
+            <h1>Logowanie</h1>
+            <p>Zaloguj się, aby przejść do bazy produktów i kart charakterystyki.</p>
+            <form id="loginForm"><label>E-mail<input id="email" type="email" autocomplete="username" required
+                        maxlength="254"></label><label>Hasło<input id="password" type="password"
+                        autocomplete="current-password" required maxlength="256"></label>
+                <p id="loginError" class="error" role="alert"></p><button class="primary" type="submit">Zaloguj
+                    się</button>
+            </form>
+        </section>
+    </main>
+    <div id="appView" hidden>
+        <header>
+            <div class="top">
+                <div class="brand">CHEMIK</div>
+                <div class="user"><span id="userName"></span><button id="logout" class="plain">Wyloguj</button></div>
+            </div>
+            <nav class="nav" aria-label="Nawigacja"><button data-page="home" class="active">Panel
+                    zarządzania</button><button data-page="products">Dodaj mieszaninę</button><button
+                    data-page="pending">Materiały oczekujące</button><button
+                    data-page="reports">Zestawienia</button><button data-page="documents">Dokumenty</button><button
+                    data-page="hazards">Zagrożenia/SEVESO</button><button data-page="charts">Wykresy</button></nav>
+        </header>
+        <main>
+            <div class="heading">
+                <h1 id="pageTitle">Panel zarządzania</h1>
+            </div>
+            <div id="globalError" class="error global-error" role="alert" hidden></div>
+            <section id="homeView" class="layout">
+                <aside class="box">
+                    <h2>Powiadomienia</h2>
+                    <p>Status firmy</p>
+                    <div class="stat"><span>Liczba mieszanin w bazie</span><strong id="homeProducts">—</strong></div>
+                    <div class="stat"><span>Użytkownicy w firmie</span><strong id="homeUsers">—</strong></div>
+                </aside>
+                <section class="box">
+                    <h2>Panel zarządzania</h2>
+                    <div class="tiles"><button data-page="products" class="tile green"><span>＋</span>Dodaj
+                            mieszaninę</button><button data-page="pending" class="tile orange"><span>◷</span>Materiały
+                            oczekujące</button><button data-page="reports" class="tile blue"><span>☰</span>Zestawienia
+                            podstawowe</button><button data-page="documents"
+                            class="tile green"><span>▱</span>Dokumenty</button><button data-page="charts"
+                            class="tile blue"><span>▥</span>Wykresy</button><button data-page="hazards"
+                            class="tile orange"><span>⚠</span>Zagrożenia/SEVESO</button></div>
+                </section>
+            </section>
+            <section id="productsView" class="workarea" hidden>
+                <div class="tabs"><button id="searchTab" class="selected" aria-pressed="true">Dodaj
+                        mieszaninę</button><button id="historyTab" aria-pressed="false">Przesłane karty
+                        charakterystyki</button></div>
+                <div id="searchView">
+                    <p>Liczba mieszanin w bazie: <strong id="productCount" class="pill">—</strong></p>
+                    <div class="tablewrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Nazwa produktu</th>
+                                    <th>Nazwa dostawcy</th>
+                                    <th>Miejsca użycia</th>
+                                </tr>
+                                <tr>
+                                    <th><input id="filterName" type="search" aria-label="Filtruj według nazwy produktu">
+                                    </th>
+                                    <th><input id="filterSupplier" type="search" aria-label="Filtruj według dostawcy">
+                                    </th>
+                                    <th></th>
+                                </tr>
+                            </thead>
+                            <tbody id="productRows"></tbody>
+                        </table>
+                    </div>
+                    <div class="empty" id="productEmpty" role="status">Aby zobaczyć wyniki, wpisz nazwę produktu lub
+                        dostawcy w filtrze kolumny.</div>
+                    <p id="searchStatus" aria-live="polite" class="hint"></p><button id="addButton" class="primary">Nie
+                        znalazłeś mieszaniny? Załaduj kartę charakterystyki.</button>
+                    <p id="permissionNotice" class="hint" hidden>Twoja rola pozwala na przeglądanie, ale nie na
+                        dodawanie produktów.</p>
+                </div>
+                <div id="historyView" hidden>
+                    <div class="tablewrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Opis / produkt</th>
+                                    <th>Utworzył</th>
+                                    <th>Data utworzenia</th>
+                                    <th>Plik SDS</th>
+                                </tr>
+                            </thead>
+                            <tbody id="historyRows"></tbody>
+                        </table>
+                    </div>
+                    <div class="empty" id="historyEmpty">Nie dodano jeszcze żadnych kart charakterystyki.</div>
+                    <p class="hint">Widocznych jest maksymalnie 200 ostatnich plików.</p>
+                </div>
+            </section>
+            <section id="futureView" class="workarea" hidden>
+                <p>Ten moduł nie jest jeszcze dostępny. Możemy rozbudować go w kolejnym etapie.</p>
+            </section>
+        </main>
+    </div>
+    <dialog id="dialog" aria-labelledby="dialogTitle">
+        <div class="modal-head">
+            <h2 id="dialogTitle">Nie znalazłeś mieszaniny? Załaduj kartę charakterystyki.</h2><button id="closeDialog"
+                class="close" type="button" aria-label="Zamknij">×</button>
+        </div>
+        <div class="modal-body">
+            <div class="modal-tab">Krok 1: Karta charakterystyki</div>
+            <form id="productForm"><label>Nazwa produktu <span class="required">*</span><input id="name" required
+                        maxlength="200"></label><label>Nazwa dostawcy <span class="required">*</span><input
+                        id="supplier" required maxlength="200"></label><label>Opis<input id="description"
+                        maxlength="1000"></label><label class="file-label">Wybierz pliki <span
+                        class="required">*</span><input id="files" type="file" accept=".pdf,application/pdf" multiple
+                        required></label>
+                <p class="hint">Tylko PDF. Maksymalnie 5 plików, każdy do 10 MB.</p>
+                <fieldset>
+                    <legend>Zaznacz miejsca użycia</legend>
+                    <div id="places">Ładowanie…</div>
+                </fieldset>
+                <p id="formError" class="error" role="alert"></p>
+                <div class="form-actions"><button type="button" id="cancelDialog"
+                        class="secondary">Anuluj</button><button id="saveProduct" class="primary" type="submit">Dodaj
+                        kartę charakterystyki</button></div>
+            </form>
+        </div>
+    </dialog>
+</body>
+
+</html>
